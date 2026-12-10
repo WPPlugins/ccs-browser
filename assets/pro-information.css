@@ -1,0 +1,13 @@
+.ccsb-pro-summary {
+  max-width: 720px;
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--ccs-line);
+  border-radius: var(--ccs-radius-surface);
+  background: var(--ccs-paper);
+  color: var(--ccs-ink);
+}
+.ccsb-pro-summary h2 { margin-top: 0; font-size: 20px; }
+.ccsb-pro-summary ul { margin: 18px 0 18px 20px; }
+.ccsb-pro-summary li { margin: 7px 0; }
+.ccsb-pro-summary .button { margin-top: 6px; }

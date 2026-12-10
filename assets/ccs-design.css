@@ -1,0 +1,145 @@
+/* CCS WordPress admin palette. Values are sourced from Academic Verification 0.8.0. */
+:where(.ccs-admin-theme) {
+  --ccs-ink: #091827;
+  --ccs-muted: #495c66;
+  --ccs-line: #d6dfde;
+  --ccs-surface: #eef4f3;
+  --ccs-canvas: #f4f6f5;
+  --ccs-paper: #fff;
+  --ccs-accent: #15565b;
+  --ccs-on-accent: #fff;
+  --ccs-masthead: #091827;
+  --ccs-masthead-tone: #142d3a;
+  --ccs-kicker: #a9c7ce;
+  --ccs-mark: #ebf0ef;
+  --ccs-control-line: #99adaf;
+  --ccs-input-line: #a5b7be;
+  --ccs-button-text: #193d46;
+  --ccs-active-line: #475a60;
+  --ccs-focus: #226b7b;
+  --ccs-selected: #e0eeed;
+  --ccs-selected-text: #124d51;
+  --ccs-info: #e8f1f2;
+  --ccs-info-line: #30757a;
+  --ccs-success: #e7f3ec;
+  --ccs-success-line: #437553;
+  --ccs-error-surface: #f8ece6;
+  --ccs-error-line: #9d5831;
+  --ccs-error-text: #633d28;
+  --ccs-radius-control: 6px;
+  --ccs-radius-nav: 7px;
+  --ccs-radius-surface: 12px;
+  --ccs-focus-width: 2px;
+  --ccs-font: "Proxima Nova", "proxima-nova", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ccs-weight-label: 600;
+  --ccs-weight-heading: 650;
+}
+
+/* Reusable component primitives for CCS WordPress surfaces. */
+:where(.ccs-admin-theme) .ccs-brand-signature {
+  font: 400 7pt/1.25 var(--ccs-font);
+  color: var(--ccs-signature-color, var(--ccs-muted));
+  white-space: nowrap;
+}
+
+:where(.ccs-admin-theme) .ccs-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--ccs-paper);
+  color: var(--ccs-button-text);
+  border: 1px solid var(--ccs-control-line);
+  border-radius: var(--ccs-radius-control);
+  font: inherit;
+  font-weight: var(--ccs-weight-label);
+}
+:where(.ccs-admin-theme) .ccs-control:hover { background: var(--ccs-surface); }
+:where(.ccs-admin-theme) .ccs-control-primary,
+:where(.ccs-admin-theme) .ccs-control[aria-pressed="true"] {
+  background: var(--ccs-accent);
+  color: var(--ccs-on-accent);
+  border-color: var(--ccs-active-line);
+}
+:where(.ccs-admin-theme) .ccs-control:disabled { cursor: default; opacity: .55; }
+:where(.ccs-admin-theme) .ccs-disclosure > summary {
+  color: var(--ccs-ink);
+  font-weight: var(--ccs-weight-label);
+  cursor: pointer;
+}
+:where(.ccs-admin-theme) .ccs-notice:not(:empty) {
+  padding: 4px 9px;
+  background: var(--ccs-info);
+  border-inline-start: 3px solid var(--ccs-info-line);
+  border-radius: 5px;
+}
+:where(.ccs-admin-theme) .ccs-notice.ccs-notice-error {
+  background: var(--ccs-error-surface);
+  border-color: var(--ccs-error-line);
+  color: var(--ccs-error-text);
+}
+:where(.ccs-admin-theme) :is(.ccs-control,.ccs-disclosure > summary):focus-visible {
+  outline: var(--ccs-focus-width) solid var(--ccs-focus);
+  outline-offset: 3px;
+}
+
+/* Product masthead, patterned on the Academic Verification administration header. */
+:where(.ccs-admin-theme) .ccs-masthead {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 79px;
+  padding: 12px 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ccs-on-accent);
+  background: var(--ccs-masthead);
+  border-bottom: 4px solid var(--ccs-accent);
+}
+:where(.ccs-admin-theme) .ccs-masthead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 60%;
+  clip-path: polygon(39% 0,100% 0,100% 100%,0 100%);
+  background: var(--ccs-masthead-tone);
+}
+:where(.ccs-admin-theme) .ccs-masthead-mark {
+  display: block;
+  width: 65px;
+  height: auto;
+}
+:where(.ccs-admin-theme) .ccs-masthead-identity { min-width: 0; }
+:where(.ccs-admin-theme) .ccs-masthead-company {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--ccs-kicker);
+  font-size: 10px;
+  font-weight: var(--ccs-weight-heading);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+:where(.ccs-admin-theme) .ccs-masthead-product {
+  display: block;
+  font-weight: var(--ccs-weight-heading);
+  font-size: clamp(21px,2.15vw,33px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+:where(.ccs-admin-theme) .ccs-masthead-version {
+  border: 1px solid #617985;
+  padding: 4px 9px;
+  border-radius: 20px;
+  color: #e1eeee;
+  font-size: 11px;
+  white-space: nowrap;
+}
+@media(max-width:600px) {
+  :where(.ccs-admin-theme) .ccs-masthead { gap: 10px; min-height: 66px; padding: 9px 13px; }
+  :where(.ccs-admin-theme) .ccs-masthead-mark { width: 46px; }
+  :where(.ccs-admin-theme) .ccs-masthead-company { font-size: 8px; }
+}

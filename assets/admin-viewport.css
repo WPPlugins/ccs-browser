@@ -1,0 +1,110 @@
+/* WordPress owns the admin bar and the menu width. Only this screen owns the remaining viewport. */
+html:has(body.ccsb-workspace-page) {
+  overflow: clip;
+  overscroll-behavior: none;
+}
+html.wp-toolbar:has(body.ccsb-workspace-page) {
+  padding-top: var(--ccsb-measured-admin-height,var(--wp-admin--admin-bar--height));
+}
+body.ccsb-workspace-page {
+  --ccsb-admin-offset: var(--ccsb-measured-admin-height,var(--wp-admin--admin-bar--height,32px));
+  overflow: clip;
+}
+body.ccsb-workspace-page #wpadminbar { height: var(--ccsb-admin-offset); }
+body.ccsb-workspace-page #wpwrap {
+  height: calc(100vh - var(--ccsb-admin-offset));
+  height: calc(100dvh - var(--ccsb-admin-offset));
+  min-height: 0;
+}
+body.ccsb-workspace-page :is(#wpcontent,#wpbody,#wpbody-content) {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+}
+body.ccsb-workspace-page #wpcontent { padding-inline: 0; }
+body.ccsb-workspace-page #wpbody-content {
+  display: flex;
+  flex-direction: column;
+  float: none;
+  padding-bottom: 0;
+}
+body.ccsb-workspace-page #ccs-browser { flex: 1 1 0; }
+body.ccsb-workspace-page #ccs-browser > .ccs-masthead { flex-shrink: 0; }
+body.ccsb-workspace-page #wpfooter { display: none; }
+
+/* The native notices can be opened without taking height from the Media panels. */
+#ccs-browser .ccsb-admin-header-actions { display: flex; align-items: center; gap: 8px; }
+#ccs-browser .ccsb-admin-notices-trigger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
+#ccs-browser .ccsb-admin-notices-trigger:hover { color: var(--ccs-ink); background: var(--ccs-paper); }
+body.ccsb-workspace-page .ccsb-admin-notices {
+  box-sizing: border-box;
+  width: min(640px,calc(100% - 24px));
+  max-height: min(75dvh,36rem);
+  padding: 0;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #f0f0f1;
+  color: #1d2327;
+}
+body.ccsb-workspace-page .ccsb-admin-notices[open] { display: flex; flex-direction: column; }
+body.ccsb-workspace-page .ccsb-admin-notices > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: #fff;
+  border-bottom: 1px solid #c3c4c7;
+}
+body.ccsb-workspace-page .ccsb-admin-notices > div {
+  min-height: 0;
+  padding: 0 10px 10px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Keep the native menu reachable even on short screens without scrolling the page. */
+body.ccsb-workspace-page #adminmenuwrap {
+  max-height: calc(100% - var(--ccsb-native-menu-offset,0px));
+  overscroll-behavior-y: contain;
+  overflow: auto;
+  scrollbar-width: none;
+}
+@media (min-width: 783px) {
+  body.ccsb-workspace-page #adminmenuwrap { max-height: calc(100dvh - var(--ccsb-admin-offset)); }
+  body.ccsb-workspace-page #adminmenu > li:is(.opensub,:focus-within) > .wp-submenu[data-ccsb-viewport-menu] {
+    position: fixed;
+    inset: var(--ccsb-submenu-top) auto auto var(--ccsb-submenu-left);
+    max-height: calc(100dvh - var(--ccsb-admin-offset));
+    box-sizing: border-box;
+    margin-top: 0 !important; /* Core computes this for a menu that scrolls with the document. */
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  body.ccsb-workspace-page.rtl #adminmenu > li:is(.opensub,:focus-within) > .wp-submenu[data-ccsb-viewport-menu] {
+    inset: var(--ccsb-submenu-top) var(--ccsb-submenu-right) auto auto;
+  }
+}
+@media (max-width: 782px) {
+  body.ccsb-workspace-page #adminmenu { position: relative; }
+}
+@media (max-width: 600px) {
+  /* Core moves its admin bar offset to the #wpbody padding at this breakpoint. */
+  html.wp-toolbar:has(body.ccsb-workspace-page) { padding-top: 0; }
+  body.ccsb-workspace-page #wpwrap { height: 100vh; height: 100dvh; }
+  body.ccsb-workspace-page #wpbody { padding-top: var(--ccsb-admin-offset); }
+  body.ccsb-workspace-page #adminmenuwrap {
+    --ccsb-native-menu-offset: var(--ccsb-admin-offset);
+    top: var(--ccsb-admin-offset);
+  }
+  body.ccsb-workspace-page #adminmenu { top: 0; }
+}
